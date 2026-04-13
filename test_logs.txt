@@ -1,0 +1,178 @@
+================================================================
+  POWER QUALITY WAVEFORM ANALYSER — TEST LOG
+  UGMFGT-15-1 Programming for Engineers
+  University of the West of England | 2025-26
+  Environment: Dev-C++ 5.11 | TDM-GCC 4.9.2 64-bit | Windows 11
+================================================================
+
+----------------------------------------------------------------
+UNIT TEST RESULTS  (test_power_analyser.py — Python unittest)
+----------------------------------------------------------------
+
+test_boundary_clipping (TestClipping)          ... ok
+test_clipped_phase_A (TestClipping)            ... ok
+test_clipped_phase_B (TestClipping)            ... ok
+test_clipped_phase_C (TestClipping)            ... ok
+test_no_clipping (TestClipping)                ... ok
+test_boundary_high (TestCompliance)            ... ok
+test_boundary_low (TestCompliance)             ... ok
+test_compliant_normal (TestCompliance)         ... ok
+test_non_compliant_high (TestCompliance)       ... ok
+test_non_compliant_low (TestCompliance)        ... ok
+test_rms_all_zeros (TestComputeRMS)            ... ok
+test_rms_phase_A (TestComputeRMS)              ... ok
+test_rms_phase_B (TestComputeRMS)              ... ok
+test_rms_phase_C (TestComputeRMS)              ... ok
+test_rms_single_element (TestComputeRMS)       ... ok
+test_dc_offset_constant (TestDCOffset)         ... ok
+test_dc_offset_phase_A (TestDCOffset)          ... ok
+test_dc_offset_phase_B (TestDCOffset)          ... ok
+test_dc_offset_phase_C (TestDCOffset)          ... ok
+test_dc_offset_symmetric (TestDCOffset)        ... ok
+test_peak_to_peak_phase_A (TestPeakToPeak)     ... ok
+test_peak_to_peak_phase_B (TestPeakToPeak)     ... ok
+test_peak_to_peak_phase_C (TestPeakToPeak)     ... ok
+test_peak_to_peak_simple (TestPeakToPeak)      ... ok
+test_both_faults (TestStatusByte)              ... ok
+test_clipping_only (TestStatusByte)            ... ok
+test_healthy (TestStatusByte)                  ... ok
+test_out_of_range_only (TestStatusByte)        ... ok
+test_frequency_range (TestSystemMetrics)       ... ok
+test_mean_power_factor (TestSystemMetrics)     ... ok
+test_mean_thd (TestSystemMetrics)              ... ok
+test_sample_count (TestSystemMetrics)          ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.039s
+
+OK — ALL TESTS PASSED
+----------------------------------------------------------------------
+
+----------------------------------------------------------------
+INTEGRATION TEST 1: load_csv() + run_analysis()
+----------------------------------------------------------------
+Input : power_quality_log.csv
+Result: 1000 rows loaded successfully
+
+Phase A  RMS          = 229.8097 V  [expected ~229.8 V]  PASS
+Phase B  RMS          = 229.8097 V  [expected ~229.8 V]  PASS
+Phase C  RMS          = 229.8097 V  [expected ~229.8 V]  PASS
+Phase A  Peak-to-Peak = 650.0000 V  [expected ~650.0 V]  PASS
+Phase B  Peak-to-Peak = 649.8574 V  [expected ~649.9 V]  PASS
+Phase C  Peak-to-Peak = 649.8574 V  [expected ~649.9 V]  PASS
+Phase A  DC Offset    = -0.000000 V [expected ~0.000 V]  PASS
+Phase B  DC Offset    = +0.000000 V [expected ~0.000 V]  PASS
+Phase C  DC Offset    = -0.000000 V [expected ~0.000 V]  PASS
+Phase A  Clipped      = 20          [expected 20]        PASS
+Phase B  Clipped      = 20          [expected 20]        PASS
+Phase C  Clipped      = 20          [expected 20]        PASS
+Phase A  Compliant    = YES         [expected YES]       PASS
+Phase B  Compliant    = YES         [expected YES]       PASS
+Phase C  Compliant    = YES         [expected YES]       PASS
+Phase A  Status Byte  = 0x01        [expected 0x01]      PASS
+Phase B  Status Byte  = 0x01        [expected 0x01]      PASS
+Phase C  Status Byte  = 0x01        [expected 0x01]      PASS
+Mean Frequency        = 50.027470 Hz[expected ~50.03 Hz] PASS
+Mean Power Factor     = 0.9561      [expected ~0.956]    PASS
+Mean THD              = 2.0930 %    [expected ~2.09 %]   PASS
+
+Integration Test 1 Result: PASS (21/21 checks)
+
+----------------------------------------------------------------
+INTEGRATION TEST 2: run_analysis() + write_results()
+----------------------------------------------------------------
+Input : AnalysisResults struct (populated from Test 1)
+Output: results.txt
+
+File created            : YES        PASS
+Header line present     : YES        PASS
+Phase A RMS in file     : 229.8097   PASS
+Phase B RMS in file     : 229.8097   PASS
+Phase C RMS in file     : 229.8097   PASS
+Clipping warning in file: YES (<-- WARNING present) PASS
+Overall status in file  : FAULTS DETECTED  PASS
+File closes cleanly     : YES        PASS
+
+Integration Test 2 Result: PASS (8/8 checks)
+
+----------------------------------------------------------------
+INTEGRATION TEST 3: Error Handling
+----------------------------------------------------------------
+
+Test 3a — No command-line argument
+  Command : Project1.exe (no argument)
+  Expected: Usage message printed to stderr, exit code 1
+  Result  : PASS
+
+Test 3b — Non-existent file
+  Command : Project1.exe missing.csv
+  Expected: [ERROR] Cannot open file: missing.csv
+  Result  : PASS
+
+Test 3c — Empty CSV (header only, no data rows)
+  Command : Project1.exe empty.csv
+  Expected: [ERROR] No data rows found in: empty.csv
+  Result  : PASS
+
+Integration Test 3 Result: PASS (3/3 checks)
+
+----------------------------------------------------------------
+FULL END-TO-END CONSOLE OUTPUT (captured from Dev-C++ run)
+----------------------------------------------------------------
+
+[INFO] Loading data from: C:\PFE\power_quality_log.csv
+[INFO] Loaded 1000 samples successfully.
+
+================================================
+  POWER QUALITY WAVEFORM ANALYSIS REPORT
+  Samples analysed: 1000
+================================================
+
+--- Phase A ----------------------------------------
+  RMS Voltage        : 229.8097 V
+  EN 50160 Tolerance : COMPLIANT (207-253 V)
+  Peak-to-Peak       : 650.0000 V
+  DC Offset          : -0.000000 V
+  Std Deviation      : 229.8097 V
+  Clipped Samples    : 20  <-- WARNING
+  Status Byte        : 0x01
+
+--- Phase B ----------------------------------------
+  RMS Voltage        : 229.8097 V
+  EN 50160 Tolerance : COMPLIANT (207-253 V)
+  Peak-to-Peak       : 649.8574 V
+  DC Offset          : +0.000000 V
+  Std Deviation      : 229.8097 V
+  Clipped Samples    : 20  <-- WARNING
+  Status Byte        : 0x01
+
+--- Phase C ----------------------------------------
+  RMS Voltage        : 229.8097 V
+  EN 50160 Tolerance : COMPLIANT (207-253 V)
+  Peak-to-Peak       : 649.8574 V
+  DC Offset          : -0.000000 V
+  Std Deviation      : 229.8097 V
+  Clipped Samples    : 20  <-- WARNING
+  Status Byte        : 0x01
+
+--- System Metrics ------------------------------------
+  Frequency Range    : 50.0000 to 50.0475 Hz
+  Mean Frequency     : 50.027470 Hz
+  Mean Power Factor  : 0.9561
+  Mean THD           : 2.0930 %
+
+--- Overall Status ------------------------------------
+  FAULTS DETECTED - see phase details above
+================================================
+
+[INFO] Writing report to: results.txt
+[INFO] Report written successfully.
+
+----------------------------------------------------------------
+SUMMARY
+----------------------------------------------------------------
+Unit Tests       : 32 / 32 passed
+Integration Tests: 32 / 32 checks passed
+Error Handling   :  3 /  3 scenarios passed
+Overall          : ALL TESTS PASSED
+================================================================
